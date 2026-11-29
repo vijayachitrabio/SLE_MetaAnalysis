@@ -14,10 +14,10 @@ This repository contains the complete, enhanced analytical pipeline for a genome
 ## 1. Study Highlights
 
 - **46 Independent Susceptibility Loci**: Identified via IVW Meta-Analysis ($P < 5 \times 10^{-8}$).
-- **Putative Novel Signals**: Associations rigorously audited against the EBI GWAS Catalog for further functional qualification.
-- **14 High-Confidence Targets**: Prioritized via the **LAVA** framework (Regional Genetic Correlation) and Bayesian **COLOC** (GTEx v8 whole blood and spleen, full nominal summary statistics via the eQTL Catalogue).
-- **Discovery Power**: Consolidated sample size of **N = 388,655** (5,342 SLE cases).
-- **Novel Biological Insights**: Identification of ***CLIC1*** and ***TNFSF4*** as suggested causal mediators of SLE risk.
+- **Putative Novel Signals**: Associations annotated against the EBI GWAS Catalog to distinguish previously reported from putatively novel loci.
+- **LAVA Prioritization and Colocalization**: LAVA identified 14 candidate index variants across 12 high-confidence regions; nine index variants form the primary prioritized set. Bayesian **COLOC** used complete nominal eQTL summary statistics (GTEx v8 whole blood and spleen, via the eQTL Catalogue; 3,008 gene-tissue tests, 35 with PP4 > 0.80 across 14 loci).
+- **Discovery Power**: Meta-analysis of FinnGen and Bentham et al.: 8,417 SLE cases and 354,277 controls.
+- **chr6p21.3/MHC (rs389884)**: the strongest association. Four genes show colocalization support (LINC00243 and CLIC1 in whole blood; C4A and CCHCR1 in spleen). Because of the extended LD of the region, no single effector gene is assigned; the variant was unavailable in the Spanish replication cohort and no suitable proxy was identified, so it is an emerging candidate for functional validation, not a replicated or validated signal.
 
 ---
 
@@ -49,33 +49,37 @@ The repository provides a robust, end-to-end bioinformatics pipeline implemented
 
 ---
 
-## 3. Prioritized Causal Drivers and Functional Validation
+## 3. Colocalization at the chr6p21.3/MHC Locus (rs389884)
 
-Our study provides rigorous statistical support for key causal mediators of SLE pathogenesis:
+Colocalization (coloc.abf, PP4 > 0.80) used complete nominal eQTL summary statistics for GTEx v8 whole blood (n = 670) and spleen (n = 227) from the eQTL Catalogue, testing all genes within ±250 kb of each lead variant.
 
-| Gene | Lead RSID | Evidence Framework | Causal Probability | Biological Mechanism |
-| :--- | :--- | :--- | :--- | :--- |
-| ***CLIC1*** | rs389884 | Bayesian COLOC | **PP4 = 0.94** | Inflammasome regulation & Macrophage function. |
-| ***TNFSF4*** | rs10912578| Regional Heritability| Replicated | T-cell costimulation (OX40L pathway). |
+| Gene | Tissue | PP4 |
+| :--- | :--- | :--- |
+| LINC00243 | Whole blood | 0.974 |
+| CLIC1 | Whole blood | 0.932 |
+| C4A | Spleen | 0.962 |
+| CCHCR1 | Spleen | 0.932 |
 
-*Note: Bayesian colocalization (COLOC) identifies CLIC1 as a high-confidence causal driver in Spleen tissue, exceeding the standard posterior probability threshold of 0.8.*
+CLIC1 does not colocalize in spleen (PP4 = 0.159). Four genes show comparable support in a region of extended LD, so no single effector gene is assigned. SuSiE fine-mapping identified ten credible sets at this locus, with rs693906 reaching the highest posterior inclusion probability (PIP > 0.999) compared with PIP = 0.231 for rs389884.
+
+Across the genome, loci with convergent LAVA and colocalization support are rs389884 and rs34208825 (XKR6 region). Colocalization support was not observed at STAT4, ITGAM, IRF8, CLEC16A, FCGR2A or IRF5; these loci are retained on the basis of LAVA local genetic architecture and other supporting evidence.
 
 ---
 
 ## 4. Results Overview
 
-### Major Actionable Targets
-Our integrated pipeline identifies several targets with existing FDA-approved drugs or clinical potential:
+### Prioritized Loci and Therapeutic Annotation
+Therapeutic annotation is hypothesis-generating (Open Targets Platform and literature curation; see the manuscript, Table 4). Established interferon and JAK–STAT pathway loci are distinguished from emerging candidates.
 
-| RSID | Lead Gene | Biological Hub | Therapeutic Status |
-| :--- | :--- | :--- | :--- |
-| **rs389884** | ***CLIC1*** | HLA / Complement | Novel Target (Validated) |
-| **rs4853458** | ***STAT4*** | JAK-STAT Pathway | FDA-approved Inhibitors |
-| **rs34572943** | ***ITGAM*** | Complement System | Phase III Clinical |
-| **rs10912578**| ***TNFSF4***| T-cell Activation| Phase II Clinical |
+| RSID | Locus | Evidence in this study |
+| :--- | :--- | :--- |
+| **rs389884** | chr6p21.3/MHC region | LAVA and colocalization support; not replicated (variant unavailable in the Spanish cohort); emerging candidate regulatory signal, not a validated therapeutic target |
+| **rs4853458** | STAT4 | LAVA-prioritized (P = 4.08e-72, rho = 0.77); JAK–STAT pathway |
+| **rs34572943** | ITGAM | LAVA-prioritized (P = 2.69e-51, rho = 0.71); replicated in the Spanish cohort (P = 5.84e-12) |
+| **rs10912578** | TNFSF4 region | LAVA-prioritized (P = 1.75e-13, rho = 0.68); nominal replication (P = 0.024) |
 
 ### Cross-Trait Shared Genetic Architecture
-Using local genetic correlation modeling (LAVA), we identified extensive localized pleiotropy. Of our successfully mapped discovery loci, **70% (38 of 55 modeled locus-trait pairs)** demonstrated a significant local genetic correlation (FDR < 0.05) with comorbid autoimmune conditions, highlighting intense shared genetic architecture with Rheumatoid Arthritis, Systemic Sclerosis, and Sjögren's Syndrome.
+Using local genetic correlation modeling (LAVA), we found shared local genetic architecture. Of 55 evaluable locus-trait tests (the chr6p21.3/MHC block excluded because of unstable estimates), **38** remained significant after FDR correction (15 with Rheumatoid Arthritis, 9 with Systemic Sclerosis, 14 with Sjögren's Syndrome). The comparator GWAS share FinnGen controls with the discovery meta-analysis, so sample overlap may bias local correlations upward: in a sensitivity analysis using Bentham et al. alone, estimates were attenuated (mean rho 0.501 to 0.244) and 13 locus-trait pairs, including STAT4 with all three traits, remained significant. The qualitative finding is robust, but magnitudes from the full-discovery analysis are upper bounds. Conditional (partial) LAVA analysis was exploratory and underpowered; no estimate survived FDR correction.
 
 | Locus | Gene | Secondary Trait | Genetic Correlation (Rho) | 95% CI | P-value |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -87,9 +91,9 @@ Using local genetic correlation modeling (LAVA), we identified extensive localiz
 | **5p/q** | ***PTTG1*** | Sjögren's Syndrome | 0.849 | [0.42, 1.00] | 2.83e-04 |
 
 ### Epigenetic Regulatory Context
-To provide deep regulatory context, we mapped our prioritized non-MHC SLE loci against active immune enhancer and promoter chromatin states (15-state core models) derived from the Roadmap Epigenomics project. 
+To provide regulatory context, we mapped non-MHC SLE lead variants against active immune enhancer and promoter chromatin states (15-state core models) derived from the Roadmap Epigenomics project. 
 
-Strikingly, **75.6%** of our loci mapped successfully to an active immune enhancer or promoter (TssA, TssAFlnk, EnhG, Enh) within a ±10 kb proximal regulatory window across primary PBMCs, B-cells, T-cells, and Monocytes.
+In this exploratory, descriptive analysis, 15 of 45 non-MHC lead variants (33.3%) overlapped an active immune enhancer or promoter state (TssA, TssAFlnk, EnhG, Enh) directly, and 34 of 45 (75.6%) did so within a ±10 kb window, across primary PBMCs, B cells, T cells and monocytes. This is regulatory context, not a formal histone-mark enrichment analysis.
 
 <div align="center">
   <img src="assets/Supplementary_Figure_Epigenetic.png" width="700" alt="Epigenetic Overlap Figure">
@@ -149,6 +153,6 @@ Input summary statistics are sourced from public repositories:
 - **Julia et al. (2018)**: Spanish-only replication cohort.
 
 ---
-*Last Updated: April 21, 2026*  
+*Last updated: November 2026*  
 *GitHub Repository: [vijayachitrabio/SLE_MetaAnalysis](https://github.com/vijayachitrabio/SLE_MetaAnalysis)*  
 *Maintained by: [vijayachitra Modhukur](https://github.com/vijayachitrachitrabio)*
