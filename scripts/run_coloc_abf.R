@@ -40,7 +40,7 @@ for (f in files) {
       position = g_df$position,
       type = "cc",
       N = g_df$gwas_N[1],
-      s = 0.0137 # 5,342 cases / 388,655 total
+      s = 0.0232 # 8,417 cases / 362,694 total
     )
     
     # eQTL dataset (letting coloc estimate sdY from MAF)

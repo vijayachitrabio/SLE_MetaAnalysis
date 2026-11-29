@@ -62,7 +62,7 @@ rm(d1); gc()
 # ============================================================
 # 1. Create LAVA Input Info File
 # ============================================================
-# Note: Sample sizes for SLE are from discovery meta (388,655).
+# Note: Sample sizes for SLE are from discovery meta (362,694: 8,417 cases, 354,277 controls).
 # RA (315,115), SSc (484,260), Sjogren (484,260)
 info_content <- data.frame(
   phenotype = c("SLE_Discovery", "RA", "SSc", "Sjogren"),

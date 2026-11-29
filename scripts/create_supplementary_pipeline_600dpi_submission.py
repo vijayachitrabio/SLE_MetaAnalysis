@@ -104,7 +104,7 @@ def build_figure():
     bodies = [
         "IVW meta-analysis\nSignal discovery",
         "LD pruning\nIndependent loci\nLAVA local architecture",
-        "COLOC: GTEx v10 eQTLs\nPathway enrichment\nChromatin-state overlap",
+        "COLOC: blood, spleen eQTLs\nPathway enrichment\nChromatin-state overlap",
         "Spanish replication\nProxy-SNP evaluation\nSensitivity analysis",
         "Bivariate LAVA\nTherapeutic annotation",
     ]
@@ -144,7 +144,7 @@ def build_figure():
         0.68,
         0.165,
         "Prioritized output",
-        "46 genome-wide significant loci  |  9 prioritized candidate regions\nshared autoimmune architecture  |  immune regulatory pathways",
+        "46 genome-wide significant loci  |  9 prioritized index variants\nshared autoimmune architecture  |  immune regulatory pathways",
         body_size=7.9,
         title_y=0.72,
         body_y=0.25,

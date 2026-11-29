@@ -41,7 +41,7 @@ def build_minimalist_figure():
     titles = ["1. Discovery", "2. Annotation", "3. Functional", "4. Validation", "5. Translation"]
     bodies = [
         "IVW Meta-analysis\nSignal Discovery",
-        "Novelty Audit\nLD-Pruning",
+        "Novelty Check\nLD-Pruning",
         "LAVA / COLOC\neQTL Mapping",
         "Replication\nHeterogeneity",
         "PheWAS / Drug\nPrioritization"
@@ -60,8 +60,8 @@ def build_minimalist_figure():
     add_arrow(ax, 0.5, 0.36, 0.5, 0.21)
 
     # 3. Final Summary Section
-    add_box(ax, 0.15, 0.06, 0.70, 0.15, "Validated Output", 
-            "47 Independent Loci  |  25 Putatively Novel Signals  |  15 High-Confidence Therapeutic Targets")
+    add_box(ax, 0.15, 0.06, 0.70, 0.15, "Prioritized Output", 
+            "46 Genome-wide Significant Loci  |  9 Prioritized Index Variants")
 
     return fig
 

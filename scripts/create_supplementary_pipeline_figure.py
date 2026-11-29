@@ -153,7 +153,7 @@ def build_figure():
         0.70,
         0.10,
         "Key Outputs",
-        "47 independent loci | 25 putatively novel signals | 15 high-confidence targets | "
+        "46 genome-wide significant loci | 9 prioritized index variants | "
         "replication, pathway, eQTL, pleiotropy, and therapeutic evidence",
         fill="#f4f6f9",
         edge="#c9d2de",

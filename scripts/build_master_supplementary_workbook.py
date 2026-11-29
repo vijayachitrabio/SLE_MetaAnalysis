@@ -36,7 +36,7 @@ TABLE_META = [
     (
         4,
         "Bayesian colocalization results",
-        "Colocalization summary for prioritized loci and candidate genes across the primary GTEx v10 immune-relevant tissues.",
+        "Colocalization summary for prioritized loci and candidate genes across the primary GTEx v8 immune-relevant tissues.",
     ),
     (
         5,
@@ -249,7 +249,7 @@ def build_workbook() -> None:
         "High-confidence loci require both LAVA rho > 0.30 and colocalization PP4 > 0.80.",
         "Spanish replication is considered supportive when P < 0.05 with concordant direction of effect.",
         "LD reference panel: 1000 Genomes Phase 3 European ancestry.",
-        "Primary colocalization tissues: GTEx v10 Whole Blood and Spleen.",
+        "Primary colocalization tissues: GTEx v8 Whole Blood and Spleen (eQTL Catalogue).",
     ]
     for offset, note in enumerate(notes, start=1):
         cell = ws.cell(row=notes_start + offset, column=1, value=note)
